@@ -95,7 +95,7 @@ A skill is just a folder with a `SKILL.md` in it. Every harness below uses the s
 convention — only the destination differs.
 
 ```bash
-git clone https://github.com/killernay/DiveDex.git
+git clone https://github.com/killernay/DiveDEX.git && cd DiveDEX
 ```
 
 | Harness | Where it goes |
