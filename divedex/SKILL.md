@@ -136,8 +136,16 @@ species name is committed, name the nearest lookalike(s) and the **single featur
 separates them**, then score that feature against the actual animal:
 `matches` / `conflicts` / `not visible`.
 
+- **Look the separating feature up. Never recall it.** Rule 2 (`every claim is sourced`)
+  governs the ruler, not just the measurement. A trait pulled from memory is the same
+  failure as a name pulled from memory, one layer deeper — it *feels* like verification
+  while scoring the photo against something half-remembered, and a trait remembered
+  backwards makes the check confidently kill the right answer. Quote it from the register,
+  the description paper, or Sea Slug Forum.
 - **One `conflicts` kills the candidate** — however good the colour match is.
 - **`not visible` is not a pass.** Discriminator unreadable → genus-only + confusion set.
+- **A photo can't be re-interrogated; the diver can.** Anything the frame doesn't carry
+  (size, host, behaviour, depth) is a question for the confirm gate, not a guess.
 - **Check body plan, then host/substrate, then size — all before colour.** Colour
   convergence is the entire trap: *Plakobranchus ocellatus* (40–60 mm, dorsum is **one
   fused parapodial flap**, sits on **sand/rubble**) and *Costasiella* sp. (5–10 mm,

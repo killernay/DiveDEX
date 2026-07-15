@@ -36,6 +36,13 @@ Method:
    at the animal. So look up the nearest lookalike(s) and the **single feature that
    separates them**, then score it against the features you were given:
    `matches` / `conflicts` / `not visible`.
+   - **Source the separating feature; never recall it.** Look up what actually splits the
+     candidates — register text, the description paper, Sea Slug Forum — and quote it.
+     A discriminator recalled from memory is the same failure as a name recalled from
+     memory, one layer deeper: it *feels* like verification while scoring the photo
+     against a half-remembered trait. Get the trait backwards and the check confidently
+     kills the right answer. `Every claim is sourced` applies to the ruler, not just the
+     measurement.
    - One `conflicts` kills the candidate, however well the colour matches.
    - `not visible` is not a pass — it means genus-only.
    - **Enumerate widely before you score.** The species bar is "every discriminator vs

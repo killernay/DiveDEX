@@ -71,3 +71,27 @@ locality — e.g. Gosliner & Fahey 2008 for the *Trapania* revision.
 
 Register → specialist DB → occurrence DB → dive blogs (last, for corroboration only).
 A pretty photo on a dive-resort site is not a taxonomic authority.
+
+## Rejected: reverse image search / Lens (don't re-propose)
+
+Evaluated and turned down. Reasons recorded so it isn't relitigated:
+
+- **No free keyless image→species API exists.** iNaturalist's CV endpoint (`score_image`)
+  is gated — staff: *"not publicly available… fee-based access"* for a select few — and
+  the full classifier is deliberately private. Google retired classic reverse image search
+  in Feb 2025 and Lens has no public API. Cloud Vision `WEB_DETECTION` needs a billed GCP
+  key. Pl@ntNet is plants-only, keyed, and forbids shipping one key to many users. DiveDex
+  is free and keyless, so all of it is out.
+- **It would worsen our exact error.** Macro dive photography **normalizes apparent
+  size** — a 5 mm *Costasiella* and a 50 mm *Plakobranchus* both fill the frame — so
+  scale, the cleanest discriminator, is invisible to *any* image-only matcher. Visual
+  similarity ranks colour, texture, and shape: precisely the axis these two converge on.
+  It doesn't merely share the blind spot, it has no morphology model at all.
+- **It launders the error through a plausible source.** A match returns the *caption*
+  next to the nearest-looking pixels (Pinterest, aquarium blogs, stock photos) — a corpus
+  where this confusion is already rampant. That's a new unsourced confidence channel: the
+  original bug wearing a citation.
+
+**What beats it costs zero API calls:** a sourced discriminator scored against the frame,
+plus one question to the diver about what the frame can't hold. The person who was
+actually there outranks any pixel matcher on size, host, and behaviour.
