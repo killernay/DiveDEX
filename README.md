@@ -13,6 +13,19 @@ Works on any AI harness that reads `SKILL.md`. Bring your own tokens.
   <img src="docs/card-preview.png" width="560" alt="DiveDex species card for Trapania scurra">
 </p>
 
+<p align="center">
+  <a href="https://github.com/killernay/DiveDEX/releases/latest/download/divedex.zip">
+    <img src="https://img.shields.io/badge/⬇%20Download-divedex.zip-17878f?style=for-the-badge" alt="Download divedex.zip">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/licence-MIT-0c3d46?style=for-the-badge" alt="MIT licence">
+  </a>
+</p>
+
+<p align="center">
+  <i>Upload it to Claude → type <code>/divedex</code>. <a href="#install--about-a-minute">Install ↓</a></i>
+</p>
+
 ---
 
 ## Where this came from
@@ -89,10 +102,28 @@ Every card carries a Thailand status: `Recorded` / `Likely` / `No record` — se
 **actual records only**. It will not upgrade `Likely` to `Recorded` to make you feel
 good. Diving elsewhere? Ask for your country and it swaps the badge.
 
-## Install
+## Install — about a minute
 
-A skill is just a folder with a `SKILL.md` in it. Every harness below uses the same
-convention — only the destination differs.
+### ⬇️ [**Download divedex.zip**](https://github.com/killernay/DiveDEX/releases/latest/download/divedex.zip)
+
+Then, in **Claude Desktop / Claude web / Cowork**:
+
+1. Click **Customize** in the sidebar → **Skills** tab
+2. Click **+** → **Upload a skill** → pick `divedex.zip`
+3. Type `/divedex` and go diving
+
+That's the whole thing. No terminal, no git, no Python.
+
+> **One-time setup:** turn on **Settings → Capabilities → Code execution**. That's what
+> lets Claude build the card. If `/divedex` runs but no card comes out, this is why.
+
+<details>
+<summary><b>Terminal harnesses</b> — Claude Code, Codex, OpenClaw, Hermes (click to expand)</summary>
+
+<br>
+
+A skill is just a folder with a `SKILL.md` in it. Same folder everywhere — only the
+destination changes.
 
 ```bash
 git clone https://github.com/killernay/DiveDEX.git && cd DiveDEX
@@ -101,34 +132,27 @@ git clone https://github.com/killernay/DiveDEX.git && cd DiveDEX
 | Harness | Where it goes |
 |---|---|
 | **Claude Code** / **Claude Desktop** | `cp -r divedex ~/.claude/skills/` |
-| **Claude Cowork** | `cp -r divedex ~/.claude/skills/` — or upload `divedex.zip` via **Customize → Skills** |
 | **Codex CLI** | `cp -r divedex ~/.codex/skills/` |
 | **OpenClaw** | `cp -r divedex ~/.openclaw/skills/` |
 | **Hermes** | `cp -r divedex ~/.hermes/skills/` |
 | **Anything else** | Point your agent at `divedex/SKILL.md` and tell it to follow it |
 
-Use `.claude/skills/`, `.codex/skills/` etc. inside a project instead of `~` to scope it
-to one repo. Then just type `/divedex`.
+Swap `~/.claude/skills/` for `.claude/skills/` inside a project to scope it to one repo.
 
-### Subagents (optional, Claude Code / Cowork)
-
-Phases 2–4 are independent, so they can run in parallel as subagents instead of in
-sequence:
+**Subagents (optional, Claude Code / Cowork).** Phases 2–4 are independent, so they can
+run in parallel instead of in sequence:
 
 ```bash
 cp divedex/agents/divedex-*.md ~/.claude/agents/
 ```
 
 The research agents are locked to `WebSearch, WebFetch` — **they cannot guess, only look
-things up.** That restriction is the point, not an implementation detail.
+things up.** That restriction is the point, not an implementation detail. This is a
+speed-up, not a requirement: every harness runs the same four phases inline and produces
+the same card.
 
-**This is a speed-up, not a requirement.** Every harness runs the same four phases
-inline and produces the same card. Skip this if your harness has no subagents.
-
-### PDF
-
-`build_pdf.py` renders the filled card to a self-contained A4 PDF — photo embedded as
-base64, so it works offline and prints cleanly. Tested in Claude Code and Claude Cowork.
+**Automated PDF (optional).** `build_pdf.py` renders the filled card to a self-contained
+A4 PDF — photo embedded as base64, works offline. Tested in Claude Code and Cowork.
 
 ```bash
 cd divedex/assets
@@ -137,10 +161,11 @@ python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
 ./venv/bin/python build_pdf.py card.html photo.jpg out.pdf
 ```
 
-The venv matters: modern Python installs reject a bare `pip install` (PEP 668).
+The venv matters: modern Python installs reject a bare `pip install` (PEP 668). No
+Chromium or no Python? Open the card HTML in any browser and print to PDF
+(<kbd>Cmd</kbd>+<kbd>P</kbd>). Same card, nothing installed.
 
-**No Chromium, no Python, or a harness that won't run it?** Open the filled card HTML in
-any browser and print to PDF (<kbd>Cmd</kbd>+<kbd>P</kbd>). Same card, nothing installed.
+</details>
 
 ## What's in the box
 
