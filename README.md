@@ -118,6 +118,18 @@ That's the whole thing. No terminal, no git, no Python.
 > **One-time setup:** turn on **Settings → Capabilities → Code execution**. That's what
 > lets Claude build the card. If `/divedex` runs but no card comes out, this is why.
 
+### Updating to a new version
+
+**Delete the old one first.** Claude has no replace-in-place for custom skills, so
+uploading a new zip on top of an old install can leave you with two DiveDex skills — and
+`/divedex` may keep running the old one, which looks exactly like the update not working.
+
+1. **Customize → Skills** → click DiveDex → toggle off → **"..."** → **Delete** → confirm
+2. Upload the new `divedex.zip`
+
+On terminal harnesses: `rm -rf ~/.claude/skills/divedex/` (or `.codex`/`.openclaw`/
+`.hermes`), unzip the new one, then start a fresh session.
+
 <details>
 <summary><b>Terminal harnesses</b> — Claude Code, Codex, OpenClaw, Hermes (click to expand)</summary>
 
