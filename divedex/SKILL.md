@@ -86,7 +86,7 @@ dispatch `divedex-location`, `divedex-detail`, `divedex-images` in one parallel 
 
 ### Then merge + build
 You (the orchestrator) collect the return blocks, fill `assets/species-card.html`,
-and run `assets/build_pdf.py`.
+and run `assets/build_card.py`.
 
 **Subagents (Claude Code / Cowork).** [agents/](agents/) holds four agent definitions
 with locked-down toolsets — the research agents get only `WebSearch, WebFetch` so they
@@ -186,10 +186,10 @@ everything else; **OBIS** (marine) / **GBIF** / **iNaturalist** for "where actua
 Gather from these; never fabricate a range or a record. If sources disagree, surface the
 conflict rather than picking silently.
 
-## Default output — a printable species card
+## Default output — a shareable species card
 
 The deliverable is a **self-contained species card** styled like a printed dive field
-guide — one card per page, image embedded (works offline, prints cleanly). Build it:
+guide — image embedded, so it works offline and survives being forwarded around. Build it:
 
 1. Fill the `{{PLACEHOLDERS}}` in [assets/species-card.html](assets/species-card.html)
    (documented at the top of that file) with the resolved data from Phases 1–3.
@@ -201,9 +201,14 @@ guide — one card per page, image embedded (works offline, prints cleanly). Bui
    `{{PHOTO_CREDIT}}` — the user's own photo, or a license-clean one (CC / Wikimedia /
    register), never a copyrighted one. The build step embeds it as base64 so nothing is
    hotlinked.
-3. Run `python assets/build_pdf.py <filled-card.html> <image.jpg> <out.pdf>` — it embeds
-   the image, renders with headless Chromium (preserving grid + web fonts), and fits the
-   card to a single A4 page. Needs `pip install playwright && playwright install chromium`
+3. Run `python assets/build_card.py <filled-card.html> <photo.jpg> <out.png>` — it embeds
+   the image and renders with headless Chromium (preserving grid + web fonts).
+   **The output format follows the extension:**
+   - `.png` / `.jpg` → **the default.** A retina card image — what people actually send to
+     their dive buddies on LINE/WhatsApp and read on a phone.
+   - `.pdf` → one card on a single A4 page, for printing a physical field-guide card.
+
+   Needs `pip install playwright && playwright install chromium`
    (see [assets/requirements.txt](assets/requirements.txt)).
 
 Fields carried: accepted name + authority + confidence tag, common/local name (optional),
@@ -216,7 +221,7 @@ the register supports — don't add unrequested sections.
 When the ID is only genus-level, say so in the tag and let **Lookalikes** carry the
 shortlist — an honest genus beats a wrong species.
 
-**Fallbacks.** No Chromium / no Python? The filled HTML renders on screen and prints to
-PDF from any browser — the card is designed for that. No HTML wanted? The same fields
-collapse to a plain-text card in the order above. The data is the deliverable; the PDF
-is a convenience.
+**Fallbacks.** No Chromium / no Python? The filled HTML renders on screen — screenshot it,
+or print to PDF from any browser; the card is designed for both. No HTML wanted? The same
+fields collapse to a plain-text card in the order above. The data is the deliverable; the
+image is a convenience.

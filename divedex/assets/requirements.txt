@@ -1,8 +1,11 @@
-# DiveDex — PDF build step only. The skill itself needs nothing installed.
+# DiveDex — card rendering step only. The skill itself needs nothing installed.
 #
-#   pip install -r requirements.txt
-#   playwright install chromium      # one-time browser download (~150 MB)
+#   python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
+#   ./venv/bin/python -m playwright install chromium   # one-time browser download (~150 MB)
+#
+#   build_card.py card.html photo.jpg out.png   # image, for sharing (default)
+#   build_card.py card.html photo.jpg out.pdf   # A4 page, for printing
 #
 # No Python? No Chromium? Skip it — open the filled species-card.html in any
-# browser and print to PDF. The card is designed to print cleanly.
+# browser and screenshot it, or print to PDF. Same card.
 playwright>=1.40

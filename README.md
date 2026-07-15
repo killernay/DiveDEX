@@ -70,7 +70,8 @@ three"* beats a wrong species every single time.
 ```
 
 Then it runs four phases — **Taxonomy → Location → Detail → Images** — and hands you a
-card.
+card as an **image** you can drop straight into the group chat. Want one for the wall?
+Ask for a PDF and you get a printable A4 field-guide card instead.
 
 ### Your photo or a borrowed one
 
@@ -151,18 +152,20 @@ things up.** That restriction is the point, not an implementation detail. This i
 speed-up, not a requirement: every harness runs the same four phases inline and produces
 the same card.
 
-**Automated PDF (optional).** `build_pdf.py` renders the filled card to a self-contained
-A4 PDF — photo embedded as base64, works offline. Tested in Claude Code and Cowork.
+**Rendering the card yourself (optional).** `build_card.py` renders the filled card with
+the photo embedded as base64, so it works offline and survives forwarding.
 
 ```bash
 cd divedex/assets
 python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
 ./venv/bin/python -m playwright install chromium     # ~150 MB, one time
-./venv/bin/python build_pdf.py card.html photo.jpg out.pdf
+
+./venv/bin/python build_card.py card.html photo.jpg out.png    # image (default)
+./venv/bin/python build_card.py card.html photo.jpg out.pdf    # A4 page, for printing
 ```
 
 The venv matters: modern Python installs reject a bare `pip install` (PEP 668). No
-Chromium or no Python? Open the card HTML in any browser and print to PDF
+Chromium or no Python? Open the card HTML in any browser — screenshot it, or print to PDF
 (<kbd>Cmd</kbd>+<kbd>P</kbd>). Same card, nothing installed.
 
 </details>
@@ -182,7 +185,7 @@ divedex/
 │   └── divedex-images.md       #   phase 4 ─┘
 └── assets/
     ├── species-card.html       # card template + a filled worked example
-    ├── build_pdf.py            # optional HTML → PDF
+    ├── build_card.py           # optional HTML → PNG (default) or PDF
     └── requirements.txt
 ```
 
