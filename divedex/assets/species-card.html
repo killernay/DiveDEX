@@ -1,0 +1,234 @@
+<!--
+  DiveDex — Species Card (field-guide style)
+  =========================================
+  This file is BOTH the reusable template and a filled demo (Trapania scurra).
+  To generate a new card, replace the {{PLACEHOLDERS}} below. Any row/section
+  that doesn't apply: delete it (an honest gap beats a fabricated field).
+
+  {{COMMON_NAME}}      display common name, or "—" (many nudibranchs have none)
+  {{LOCAL_NAME}}       common/local name, optional — remove the line if none
+  {{SCI_NAME}}         Genus species
+  {{AUTHORITY}}        Author, Year
+  {{TAXON_TAG}}        e.g. "Nudibranch" / "Small Reef Fish"
+  {{TH_STATUS}}        Thailand status label: "Recorded" | "Likely" | "No record"
+  {{TH_STATUS_CLASS}}  is-recorded (green) | is-likely (grey) | is-none (dashed)
+                       — set from ACTUAL records only; never assert "Recorded"
+                       without a real Thai observation. Swap the 🇹🇭 flag + label
+                       if the user asked for a different home country.
+  {{SIZE}}             e.g. "~18 mm"
+  {{DEPTH}}            e.g. "5–25 m"
+  {{RARITY_N}}         spot-difficulty 1–5 (fills that many pips)
+  {{RARITY_LABEL}}     "Easy" | "Uncommon" | "Tricky" | "Cryptic"
+  {{HABITATS}}         mark the matching .habitat chips with class is-on
+  {{ID_1..3}}          diagnostic features, in check-order
+  {{NOTES}}            field-note bullets (wrap key terms in <mark>)
+  {{LOOKALIKES}}       "Species — differs by <feature>"
+  {{SOURCES}}          registers used, e.g. "WoRMS · MolluscaBase"
+  {{PHOTO_URL}}        real in-situ photo from Phase 4, as a LOCAL FILE PATH (never a
+                       hotlink — build_pdf.py embeds it as base64 so the card works
+                       offline). Either the diver's OWN attached photo, or a
+                       license-clean one (Creative Commons / Wikimedia / register).
+                       Never bake a copyrighted/unlicensed image into the card.
+  {{PHOTO_CREDIT}}     "© Photographer · LICENCE · Source", or "© <user> · own photo"
+                       — always shown.
+
+  Demo values below are illustrative, not a sourced record.
+  Demo photo: © Bernard Picton, CC BY, via iNaturalist — bundled as
+  trapania_scurra_picton_ccby.jpg next to this file.
+-->
+<div class="dd-wrap">
+  <article class="dd-card">
+
+    <header class="dd-head">
+      <div class="dd-head-tags">
+        <span class="dd-tag">Nudibranch</span>
+        <span class="dd-th is-none" title="Thailand status">🇹🇭 No record</span>
+      </div>
+      <h1 class="dd-common">SPOTTED FAN SLUG</h1>
+      <p class="dd-sci"><em>Trapania scurra</em> <span>Gosliner &amp; Fahey, 2008</span></p>
+    </header>
+
+    <div class="dd-body">
+
+      <figure class="dd-media">
+        <!-- {{PHOTO_URL}} — real Phase-4 in-situ photo, LOCAL PATH (creditable source only). -->
+        <img src="trapania_scurra_picton_ccby.jpg"
+             alt="Trapania scurra photographed in situ" loading="lazy">
+        <figcaption>© Bernard Picton · CC BY · iNaturalist</figcaption>
+      </figure>
+
+      <div class="dd-stats">
+        <div class="dd-stat">
+          <span class="dd-stat-k">Size</span>
+          <span class="dd-stat-v">~18 mm</span>
+        </div>
+        <div class="dd-stat">
+          <span class="dd-stat-k">Depth</span>
+          <span class="dd-stat-v">5–25 m</span>
+        </div>
+        <div class="dd-stat dd-stat--rarity">
+          <span class="dd-stat-k">Spot difficulty</span>
+          <span class="dd-pips" aria-label="4 of 5">
+            <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i>
+          </span>
+          <span class="dd-stat-v">Cryptic</span>
+        </div>
+
+        <div class="dd-where">
+          <span class="dd-stat-k">Where to find</span>
+          <div class="dd-habs">
+            <span class="dd-hab is-on">Sponge</span>
+            <span class="dd-hab is-on">Muck</span>
+            <span class="dd-hab">Reef</span>
+            <span class="dd-hab">Drop-off</span>
+            <span class="dd-hab">Seagrass</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="dd-sec">
+      <h2 class="dd-h">Look for</h2>
+      <ol class="dd-id">
+        <li><b>Purple body</b> with three white patches split by thin violet lines</li>
+        <li><b>Purple rhinophores &amp; gills</b> — same violet as the body</li>
+        <li><b>White lateral papillae</b> ringed with a brown band</li>
+        <li><b>Blue oral tentacles &amp; forehead</b> — the clincher</li>
+      </ol>
+    </section>
+
+    <section class="dd-sec">
+      <h2 class="dd-h">Field notes</h2>
+      <ul class="dd-notes">
+        <li>Eats <mark>Entoprocta</mark> growing on sponges — find the sponge first, then look for the slug on it.</li>
+        <li>A <mark>muck-diving</mark> critter: small, cryptic, easy to swim past. Slow down.</li>
+        <li>Described from <mark>Luzon, Philippines</mark>; also Malaysia, Indonesia, Marshall Is., Japan.</li>
+      </ul>
+    </section>
+
+    <section class="dd-sec">
+      <h2 class="dd-h">Lookalikes</h2>
+      <ul class="dd-look">
+        <li><em>Trapania</em> spp. (undescribed) — several purple congeners; check <b>oral-tentacle colour</b> — blue is diagnostic here.</li>
+        <li><em>Trapania euryeia</em> — differs by <b>orange/yellow markings</b> rather than blue &amp; white.</li>
+      </ul>
+    </section>
+
+    <footer class="dd-foot">
+      <div class="dd-foot-row">
+        <span>Sources: WoRMS · MolluscaBase · Sea Slug Forum</span>
+        <span class="dd-brand">DiveDex</span>
+      </div>
+      <a class="dd-credit" href="https://x.com/killernay">
+        Skill developed by
+        <svg class="dd-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        @killernay
+      </a>
+    </footer>
+  </article>
+</div>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+  .dd-wrap{
+    --abyss:#072a33; --deep:#0c3d46; --current:#17878f; --line:#1d5a63;
+    --paper:#f5f7f4; --foam:#e3efec; --ink:#0a2027; --muted:#5e747b;
+    --signal:#e5397f; --gold:#f2b33d;
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    color:var(--ink); background:var(--abyss);
+    padding:24px; display:flex; justify-content:center;
+  }
+  .dd-card{
+    width:100%; max-width:520px; background:var(--paper);
+    border-radius:14px; overflow:hidden; box-shadow:0 18px 50px rgba(0,0,0,.45);
+    border:1px solid rgba(0,0,0,.06);
+  }
+
+  /* header */
+  .dd-head{ background:var(--deep); color:var(--paper); padding:16px 18px 14px; }
+  .dd-head-tags{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  .dd-tag{
+    font:600 11px/1 "IBM Plex Mono",monospace; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--abyss); background:var(--current); padding:5px 9px; border-radius:999px;
+  }
+  .dd-th{ font:600 11px/1 "IBM Plex Mono",monospace; padding:5px 9px; border-radius:999px; white-space:nowrap; }
+  .dd-th.is-recorded{ background:#1f7a4d; color:#eafff2; }
+  .dd-th.is-likely{ background:#3a6470; color:#eaf6fb; }
+  .dd-th.is-none{ background:transparent; color:#bfe0e2; border:1px dashed #3f7982; }
+  .dd-common{
+    font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
+    font-size:clamp(28px,7vw,40px); line-height:.95; letter-spacing:-.01em; margin:2px 0 4px;
+  }
+  .dd-sci{ font-size:14px; color:#bfe0e2; margin:0; }
+  .dd-sci em{ color:var(--paper); }
+  .dd-sci span{ font:400 12px/1 "IBM Plex Mono",monospace; color:#8fbdc2; margin-left:6px; }
+
+  /* body: media + stats */
+  .dd-body{ display:grid; grid-template-columns:1.1fr 1fr; gap:0; }
+  .dd-media{ margin:0; position:relative; min-height:190px; background:var(--deep); }
+  .dd-media img{ display:block; width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+  .dd-media figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:5px 10px;
+    font:500 10px/1.2 "IBM Plex Mono",monospace; letter-spacing:.03em;
+    color:#eaf6fb; background:rgba(4,26,31,.72);
+  }
+  .dd-stats{ padding:14px 16px; display:flex; flex-direction:column; gap:11px; background:var(--foam); }
+  .dd-stat{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .dd-stat-k{
+    font:600 10px/1 "IBM Plex Mono",monospace; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); min-width:96px;
+  }
+  .dd-stat-v{ font-weight:600; font-size:15px; }
+  .dd-stat--rarity{ flex-direction:column; align-items:flex-start; gap:5px; }
+  .dd-pips{ display:inline-flex; gap:4px; }
+  .dd-pips i{ width:22px; height:7px; border-radius:2px; background:#c7d6d3; display:block; }
+  .dd-pips i.is-on{ background:var(--signal); }
+  .dd-where{ margin-top:2px; }
+  .dd-habs{ display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+  .dd-hab{
+    font:500 11px/1 "IBM Plex Sans"; padding:5px 9px; border-radius:7px;
+    background:#d3e2df; color:#799; border:1px solid transparent;
+  }
+  .dd-hab.is-on{ background:var(--current); color:var(--paper); font-weight:600; }
+
+  /* sections */
+  .dd-sec{ padding:14px 18px 4px; border-top:1px solid #e2e8e5; }
+  .dd-h{
+    font:700 11px/1 "IBM Plex Mono",monospace; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--current); margin:0 0 9px;
+  }
+  .dd-id{ margin:0 0 10px; padding-left:0; list-style:none; counter-reset:dd; }
+  .dd-id li{
+    position:relative; padding:0 0 9px 30px; font-size:14px; line-height:1.4; counter-increment:dd;
+  }
+  .dd-id li::before{
+    content:counter(dd); position:absolute; left:0; top:-1px;
+    width:20px; height:20px; border-radius:6px; background:var(--signal); color:#fff;
+    font:700 11px/20px "IBM Plex Mono",monospace; text-align:center;
+  }
+  .dd-notes,.dd-look{ margin:0 0 10px; padding-left:18px; }
+  .dd-notes li,.dd-look li{ font-size:14px; line-height:1.45; margin-bottom:6px; }
+  .dd-notes li::marker{ color:var(--current); }
+  .dd-look li::marker{ color:var(--signal); }
+  mark{ background-color:#ffe08a; color:inherit; padding:0 3px; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+
+  /* footer */
+  .dd-foot{
+    display:flex; flex-direction:column; gap:8px;
+    padding:12px 18px 14px; margin-top:12px;
+    font:500 11px/1 "IBM Plex Mono",monospace; color:var(--muted);
+  }
+  .dd-foot-row{ display:flex; justify-content:space-between; align-items:center; }
+  .dd-brand{ font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:15px; color:var(--ink); letter-spacing:-.01em; }
+  .dd-credit{
+    display:inline-flex; align-items:center; gap:6px; align-self:center;
+    font:500 10px/1 "IBM Plex Mono",monospace; color:var(--muted); text-decoration:none;
+  }
+  .dd-x{ width:11px; height:11px; fill:var(--ink); flex:0 0 auto; }
+
+  @media (max-width:480px){
+    .dd-body{ grid-template-columns:1fr; }
+  }
+  @media print{ .dd-wrap{ background:#fff; padding:0; } .dd-card{ box-shadow:none; } }
+</style>

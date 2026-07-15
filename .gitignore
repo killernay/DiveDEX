@@ -1,0 +1,7 @@
+.DS_Store
+venv/
+__pycache__/
+*.pyc
+
+# stale local build artifact — superseded by docs/example-card.pdf
+divedex-Trapania-scurra.pdf
