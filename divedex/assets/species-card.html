@@ -9,7 +9,9 @@
   {{LOCAL_NAME}}       common/local name, optional — remove the line if none
   {{SCI_NAME}}         Genus species
   {{AUTHORITY}}        Author, Year
-  {{TAXON_TAG}}        e.g. "Nudibranch" / "Small Reef Fish"
+  {{TAXON_TAG}}        e.g. "Nudibranch" / "Small Reef Fish" / "Freshwater Fish".
+                       Derive it from the Phase-1 CHAIN + WATER — don't invent a
+                       category the taxonomy doesn't support.
   {{TH_STATUS}}        Thailand status label: "Recorded" | "Likely" | "No record"
   {{TH_STATUS_CLASS}}  is-recorded (green) | is-likely (grey) | is-none (dashed)
                        — set from ACTUAL records only; never assert "Recorded"
@@ -19,7 +21,14 @@
   {{DEPTH}}            e.g. "5–25 m"
   {{RARITY_N}}         spot-difficulty 1–5 (fills that many pips)
   {{RARITY_LABEL}}     "Easy" | "Uncommon" | "Tricky" | "Cryptic"
-  {{HABITATS}}         mark the matching .habitat chips with class is-on
+  {{HABITATS}}         the "Where to find" chips. SWAP THE LABELS to match the Phase-1
+                       WATER, then mark the matching chips with class is-on:
+                         marine     → Sponge · Muck · Reef · Drop-off · Seagrass
+                         freshwater → River · Stream · Lake · Paddy · Blackwater
+                         brackish   → Mangrove · Estuary · Tidal creek · Muck · Seagrass
+                       These are defaults, not a fixed menu — rewrite a chip to whatever
+                       Phase-2 HABITAT actually says (e.g. "Rubble", "Hydroid", "Rapids").
+                       A marine chip on a freshwater card is a bug.
   {{ID_1..3}}          diagnostic features, in check-order
   {{NOTES}}            field-note bullets (wrap key terms in <mark>)
   {{LOOKALIKES}}       "Species — differs by <feature>"

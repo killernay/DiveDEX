@@ -193,6 +193,10 @@ guide — one card per page, image embedded (works offline, prints cleanly). Bui
 
 1. Fill the `{{PLACEHOLDERS}}` in [assets/species-card.html](assets/species-card.html)
    (documented at the top of that file) with the resolved data from Phases 1–3.
+   **The "Where to find" chips are labels, not a fixed menu** — swap them to match the
+   Phase-1 `WATER` and the Phase-2 `HABITAT` (marine: Sponge/Muck/Reef/Drop-off/Seagrass ·
+   freshwater: River/Stream/Lake/Paddy/Blackwater · brackish: Mangrove/Estuary/Tidal creek).
+   Leaving marine chips on a freshwater card is a bug.
 2. Put the Phase-4 photo in `{{PHOTO_URL}}` as a **local file path** and set
    `{{PHOTO_CREDIT}}` — the user's own photo, or a license-clean one (CC / Wikimedia /
    register), never a copyrighted one. The build step embeds it as base64 so nothing is
