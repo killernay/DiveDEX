@@ -38,9 +38,15 @@ Method:
    `matches` / `conflicts` / `not visible`.
    - One `conflicts` kills the candidate, however well the colour matches.
    - `not visible` is not a pass — it means genus-only.
-   - **Check size and body plan before colour.** Colour converges across genera:
-     *Plakobranchus ocellatus* (40–60 mm, fused parapodial flap) and *Costasiella* sp.
-     (5–10 mm, individual cerata) are both green with blue ocelli and both register-valid.
+   - **Enumerate widely before you score.** The species bar is "every discriminator vs
+     the nearest lookalikes matches" — a lazy shortlist is a *lower* bar, not a cleaner
+     result. Search for what else shares this look before you decide what's nearest.
+   - **Body plan and host/substrate first, then colour. Size last** — it splits genera
+     cleanly but a photo rarely carries a ruler, so an unrulered size impression is
+     `not visible`, not `matches`. Colour converges across genera: *Plakobranchus
+     ocellatus* (40–60 mm, one fused parapodial flap, on sand) and *Costasiella* sp.
+     (5–10 mm, rows of discrete swollen cerata, on its algal host) are both green with
+     blue ocelli and both register-valid.
 7. Set the confidence level from that evidence — it is a verdict, not a feeling:
    - **species** — register-accepted AND every discriminator scores `matches`. Rare from
      a photo; if you got here easily, you skipped a lookalike.

@@ -138,11 +138,19 @@ separates them**, then score that feature against the actual animal:
 
 - **One `conflicts` kills the candidate** — however good the colour match is.
 - **`not visible` is not a pass.** Discriminator unreadable → genus-only + confusion set.
-- **Check size and body plan before colour.** Colour convergence is the entire trap:
-  *Plakobranchus ocellatus* (40–60 mm, one fused parapodial flap) and *Costasiella* sp.
-  (5–10 mm, individual finger-like cerata, ear-like rhinophores) are both green with blue
-  ocelli, and the register cheerfully confirms either name. Only the discriminator splits
-  them, and the size gap alone is decisive.
+- **Check body plan, then host/substrate, then size — all before colour.** Colour
+  convergence is the entire trap: *Plakobranchus ocellatus* (40–60 mm, dorsum is **one
+  fused parapodial flap**, sits on **sand/rubble**) and *Costasiella* sp. (5–10 mm,
+  dorsum is **rows of discrete swollen cerata**, lives **on its algal host**, e.g.
+  *Avrainvillea*) are both green with blue ocelli, and the register cheerfully confirms
+  either name.
+- **Prefer discriminators the photo can actually settle.** Body plan and host are read
+  straight off the frame; **size usually is not** — a photo rarely carries a ruler, and
+  "small next to the blade" is a guess, not a measurement. An unrulered size impression
+  is `not visible`, never `matches`. Ask the diver for size at the confirm gate instead
+  of eyeballing it (**they** know how big it was; the photo doesn't).
+- **`what the register says it eats` is a discriminator.** An obligate host pins the
+  substrate, so a wrong-substrate candidate is a killed candidate.
 - This is Phase 3's lookalike work pulled **in front of the gate**. Phase 3 still writes
   the list for the card; Phase 1 uses it to decide whether the species name is earned at
   all. Running it after the gate is how a wrong name gets a beautiful card built on it.
@@ -159,23 +167,37 @@ separates them**, then score that feature against the actual animal:
 
 ### The confirm gate — photo / description input only
 
-**Ask the user before building the card** whenever confidence is not `species`, or the
-species hangs on one discriminator. A plain name lookup (`/divedex Trapania scurra`)
-skips this — don't nag someone who already told you the name.
+**If the ID came off a photo or a description, you ask. Every time — including when you
+feel certain.** Confidence is not an exemption; a confident wrong species is the exact
+failure this gate exists to catch, and the moment you feel sure is the moment nothing
+else is checking you. Only a plain name lookup (`/divedex Trapania scurra`) skips it —
+don't nag someone who already told you the name.
+
+What you ask scales with what's at stake, but you always surface the deciding feature:
+
+- **species** — one-line check, not an interrogation: *"Called it on the ear-like
+  rhinophores and separate cerata — that match your animal?"* Cheap to answer, and it
+  catches the confident miss.
+- **genus-only** — the real question below: give them the branch and let them decide.
 
 Ask about **what they can check on their own animal**. Never "is this *X*?" beside a
 reference photo: they came here *because* they don't know the name, and a plausible
 green blob gets a false yes. Names are yours to resolve; features are theirs to confirm.
 
-> Best fit is *Costasiella* sp., but one thing decides it. On your animal:
-> **Size** — thumbnail-tiny (5–10 mm), or finger-length (40–60 mm)?
-> **Back** — separate finger-like lobes, or one smooth fused flap?
-> Tiny + separate lobes → *Costasiella*. Big + fused flap → *Plakobranchus ocellatus*.
+> Best fit is *Costasiella* sp. Two things on **your** animal decide it:
+> **Size** — grain-of-rice tiny (5–10 mm), or finger-length (40–60 mm)?
+> **Its back** — separate lobes you could count one by one, or one continuous flap?
+> Tiny + countable lobes fits *Costasiella*. Big + one flap is a different animal
+> entirely, and I'd start over rather than force this one.
 
 - **Features, not names.** The diver knows what they saw, not the Latin.
 - **Two questions max** — only the ones that actually decide it. Don't interrogate.
-- **"Not sure" is a valid answer.** Ship the genus card with the shortlist. Never push
-  someone into a species they didn't actually see.
+- **Never hang a species on the answer alone.** The reply narrows or kills a candidate;
+  it doesn't promote one. "Tiny" earns a genus, not a species name.
+- **"Not sure" is a valid answer** and never costs the user anything. Ship the widest
+  level the evidence *does* support — genus if the genus held, family + shortlist if the
+  unanswered question was the genus question. Never push someone into a species they
+  didn't actually see.
 - **No user to ask** (batch, automated, no reply)? Default to genus-only.
   Silence is not confirmation.
 

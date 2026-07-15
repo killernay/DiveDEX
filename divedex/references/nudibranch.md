@@ -27,12 +27,16 @@ cerata detail plus diet. A generic web search will confidently hand you the wron
    including Japanese common names where they exist.
 
 ## The six things to check (feed to Detail agent)
-0. **Size + body plan — first, before any colour.** Length in mm, and how the dorsum is
-   built: individual cerata / papillae, or one fused parapodial flap? This is the cheapest
-   discriminator and it settles cross-genus colour convergence outright. *Costasiella*
-   (5–10 mm, separate cerata, ear-like rhinophores) and *Plakobranchus ocellatus*
-   (40–60 mm, fused parapodia) are both green with blue ocelli — start at colour and they
-   are twins, start at size and they were never confusable.
+0. **Body plan + host — first, before any colour.** How is the dorsum built: discrete
+   cerata / papillae, or one fused parapodial flap? And what is it sitting on — its food?
+   These are the cheapest discriminators, they read straight off the frame, and they
+   settle cross-genus colour convergence outright. *Costasiella* (5–10 mm, **rows of
+   swollen pyriform cerata**, each with a blue ocellus; rhinophores cylindrical/tapering
+   on an **auriculate base**; clings to its *Avrainvillea* host) and *Plakobranchus
+   ocellatus* (40–60 mm, **one fused parapodial flap**, on sand/rubble) are both green
+   with blue ocelli — start at colour and they are twins, start here and they were never
+   confusable. **Size splits them too (5–10 vs 40–60 mm), but a photo rarely carries a
+   ruler** — get size from the diver, don't eyeball it off the frame.
 1. **Body** — base colour + pattern (patches, lines, spots).
 2. **Rhinophores** — colour, lamellate vs smooth.
 3. **Gills** — colour, number, arrangement (many dorids) — or absent (aeolids have
