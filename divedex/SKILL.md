@@ -26,8 +26,13 @@ card backed by authoritative registers.
 > **AI proposes, the register confirms.** Never assert taxonomy, distribution, or
 > a locality record from memory. A name recalled from training is a lead to verify,
 > not an answer — the `Tapania → Trapania scurra` case is the standing reminder.
+>
+> **But the register only confirms the name exists — never that it's *your* animal.**
+> A photo ID passes the register whether it's right or wrong; recall a famous species,
+> look it up, and the register says "yes, real name." That check is nomenclature, not
+> identification. The `Plakobranchus → Costasiella` case is the standing reminder here.
 
-Three rules that never bend:
+Four rules that never bend:
 
 1. **Resolve to the *accepted* name + authority**, not the first name you recall.
    Synonyms, misspellings, and "sp." placeholders all get run through the register.
@@ -36,6 +41,9 @@ Three rules that never bend:
 3. **Uncertainty is stated, not hidden.** If a photo ID is only genus-level or has
    lookalikes, say so and list the confusion species — a wrong species ID is worse
    than an honest "genus X, one of these three."
+4. **A photo ID is never committed on a name lookup alone.** Find the nearest lookalike
+   and the feature that separates it, check that feature in the photo, and — when it's
+   the user's own animal — let them confirm it. See Phase 1's discriminator check.
 
 ## When to use / not use
 
@@ -54,7 +62,7 @@ it doesn't treat the injury).
 |---|---|
 | **A name** (even misspelled) | Straight to Phase 1. `Tapania` → check `Trapania`. |
 | **A description** ("purple slug, blue horns, Tulamben, 18 m") | Phase 1 builds candidates from features + locality, then verifies each in the register. Expect genus-level confidence — that's fine, say so. |
-| **An attached photo** | Read the visible features off the photo, then treat as a description (above). **The user's photo is the card photo** — see Phase 4. |
+| **An attached photo** | Read the visible features off the photo, then treat as a description (above). The candidate must survive the **discriminator check** and the **confirm gate** before it becomes a species. **The user's photo is the card photo** — see Phase 4. |
 
 A photo plus a locality is the strongest input. A photo alone is often genus-only;
 don't inflate it to a species to look helpful.
@@ -78,7 +86,9 @@ result.
 
 ### The gate
 **Phase 1 runs first, alone.** Phases 2–4 all key off the accepted name, so nothing
-starts until it lands (or is explicitly left at genus level).
+starts until it lands (or is explicitly left at genus level). When the input was a photo
+or a description, the gate also includes the **confirm step** — the card is not built on
+an unconfirmed guess.
 
 ### Then
 **Phases 2, 3, 4 are independent.** Inline: run them in order. With subagents:
@@ -118,11 +128,56 @@ Resolve the raw input to the **accepted** name.
   (freshwater). Build the chain Phylum > Class > Order > Family > Genus.
 - Grab the **common name** if the register carries one — many nudibranchs have none,
   and "—" is the honest answer. Don't invent a friendly name.
-- Set confidence and say it: **species** / **genus-only** / **needs-photo**.
-  If genus-only, carry a candidate shortlist into Phase 3 instead of forcing a species.
 - Never invent an AphiaID or author string — flag "unverified" and pass it on.
 
+**The discriminator check — mandatory when the input is a photo or a description.**
+A register hit proves the name is real. It does not look at the photo. So before a
+species name is committed, name the nearest lookalike(s) and the **single feature that
+separates them**, then score that feature against the actual animal:
+`matches` / `conflicts` / `not visible`.
+
+- **One `conflicts` kills the candidate** — however good the colour match is.
+- **`not visible` is not a pass.** Discriminator unreadable → genus-only + confusion set.
+- **Check size and body plan before colour.** Colour convergence is the entire trap:
+  *Plakobranchus ocellatus* (40–60 mm, one fused parapodial flap) and *Costasiella* sp.
+  (5–10 mm, individual finger-like cerata, ear-like rhinophores) are both green with blue
+  ocelli, and the register cheerfully confirms either name. Only the discriminator splits
+  them, and the size gap alone is decisive.
+- This is Phase 3's lookalike work pulled **in front of the gate**. Phase 3 still writes
+  the list for the card; Phase 1 uses it to decide whether the species name is earned at
+  all. Running it after the gate is how a wrong name gets a beautiful card built on it.
+
+**Confidence is earned, not declared.** It is a verdict on evidence, never a feeling:
+
+| Level | Earned when |
+|---|---|
+| **species** | Register-accepted **and** every discriminator against the nearest lookalikes scores `matches`. From a photo alone this is *rare* — if you land here easily, you skipped a lookalike. |
+| **genus-only** | Genus features clear; species discriminator `not visible`, unresolvable, or needs radula / dissection / DNA. Carry the shortlist. **This is the honest default for a photo.** |
+| **needs-photo** | Description too thin to place even the genus. Ask for a photo. |
+
 **Nothing downstream runs until Phase 1 lands (or is explicitly left at genus level).**
+
+### The confirm gate — photo / description input only
+
+**Ask the user before building the card** whenever confidence is not `species`, or the
+species hangs on one discriminator. A plain name lookup (`/divedex Trapania scurra`)
+skips this — don't nag someone who already told you the name.
+
+Ask about **what they can check on their own animal**. Never "is this *X*?" beside a
+reference photo: they came here *because* they don't know the name, and a plausible
+green blob gets a false yes. Names are yours to resolve; features are theirs to confirm.
+
+> Best fit is *Costasiella* sp., but one thing decides it. On your animal:
+> **Size** — thumbnail-tiny (5–10 mm), or finger-length (40–60 mm)?
+> **Back** — separate finger-like lobes, or one smooth fused flap?
+> Tiny + separate lobes → *Costasiella*. Big + fused flap → *Plakobranchus ocellatus*.
+
+- **Features, not names.** The diver knows what they saw, not the Latin.
+- **Two questions max** — only the ones that actually decide it. Don't interrogate.
+- **"Not sure" is a valid answer.** Ship the genus card with the shortlist. Never push
+  someone into a species they didn't actually see.
+- **No user to ask** (batch, automated, no reply)? Default to genus-only.
+  Silence is not confirmation.
 
 ### Phase 2 — Location
 On the resolved name: range + type locality (from the register / the description paper),

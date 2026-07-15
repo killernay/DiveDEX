@@ -8,6 +8,10 @@ cerata detail plus diet. A generic web search will confidently hand you the wron
 ## Why it needs its own path
 - **Colour is not enough.** Many species share a colour scheme; the diagnostic split is
   in rhinophore shape, gill count/colour, papillae banding, or the host it's eating.
+- **The register won't save you here.** Every wrong sea-slug name you recall is also a
+  real accepted name with a valid AphiaID. A clean MolluscaBase hit tells you the name
+  exists, not that it's the animal in the photo — so the discriminator check (SKILL.md,
+  Phase 1) does the actual work on this path.
 - **"sp." is common and legitimate.** A huge share of Indo-Pacific sea slugs are
   undescribed. "*Trapania* sp. 6" is a real, honest answer — don't force a species name
   onto an undescribed animal.
@@ -22,7 +26,13 @@ cerata detail plus diet. A generic web search will confidently hand you the wron
 4. **seaslug.world** and **philippine-sea-slugs.com** — dense Indo-Pacific coverage,
    including Japanese common names where they exist.
 
-## The five things to check (feed to Detail agent)
+## The six things to check (feed to Detail agent)
+0. **Size + body plan — first, before any colour.** Length in mm, and how the dorsum is
+   built: individual cerata / papillae, or one fused parapodial flap? This is the cheapest
+   discriminator and it settles cross-genus colour convergence outright. *Costasiella*
+   (5–10 mm, separate cerata, ear-like rhinophores) and *Plakobranchus ocellatus*
+   (40–60 mm, fused parapodia) are both green with blue ocelli — start at colour and they
+   are twins, start at size and they were never confusable.
 1. **Body** — base colour + pattern (patches, lines, spots).
 2. **Rhinophores** — colour, lamellate vs smooth.
 3. **Gills** — colour, number, arrangement (many dorids) — or absent (aeolids have

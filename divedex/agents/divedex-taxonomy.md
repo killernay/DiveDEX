@@ -31,12 +31,28 @@ Method:
    Phylum > Class > Order > Family > Genus.
 5. Capture the **common name** if the register carries one. Many nudibranchs have none
    — `—` is the honest answer. Never invent a friendly name.
-6. Set a confidence level: **species** / **genus-only** / **needs-photo**. If
-   genus-only, include a candidate shortlist for the detail agent.
+6. **Run the discriminator check** whenever the input is photo-derived features or a
+   description rather than a name. A register hit proves the name exists; it never looks
+   at the animal. So look up the nearest lookalike(s) and the **single feature that
+   separates them**, then score it against the features you were given:
+   `matches` / `conflicts` / `not visible`.
+   - One `conflicts` kills the candidate, however well the colour matches.
+   - `not visible` is not a pass — it means genus-only.
+   - **Check size and body plan before colour.** Colour converges across genera:
+     *Plakobranchus ocellatus* (40–60 mm, fused parapodial flap) and *Costasiella* sp.
+     (5–10 mm, individual cerata) are both green with blue ocelli and both register-valid.
+7. Set the confidence level from that evidence — it is a verdict, not a feeling:
+   - **species** — register-accepted AND every discriminator scores `matches`. Rare from
+     a photo; if you got here easily, you skipped a lookalike.
+   - **genus-only** — species discriminator `not visible` / unresolvable / needs radula
+     or dissection. Include the candidate shortlist. **The honest default for a photo.**
+   - **needs-photo** — too thin to place even the genus.
 
 If the input is photo-derived features or a description rather than a name: build
-candidates from the features + locality, then verify each candidate in the register.
-Expect genus-only. Do not inflate to species to seem helpful.
+candidates from the features + locality, then verify each candidate in the register
+**and against the discriminator**. Expect genus-only. Do not inflate to species to seem
+helpful — the orchestrator may ask the user to confirm the discriminator, and it can
+only do that if you report which feature decides it.
 
 Hard rule: never invent an AphiaID, a register key, or an author string. If you can't
 verify, return `unverified` and say so — do not fabricate.
@@ -49,6 +65,8 @@ INPUT: <raw> → <corrected>  (synonym followed: <old> → <accepted>, or none)
 WATER: marine | freshwater | brackish
 CHAIN: <Phylum> > <Class> > <Order> > <Family> > <Genus>
 CONFIDENCE: species | genus-only | needs-photo
+DISCRIMINATOR: <nearest lookalike> — <separating feature>: matches | conflicts | not visible
+                (repeat per lookalike; `— (name input, not checked)` if input was a name)
 SHORTLIST: <candidates if genus-only, else —>
 REGISTER: WoRMS AphiaID <id> | FishBase <id> | GBIF <key>  (+ cross-checks used)
 ```

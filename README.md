@@ -47,6 +47,14 @@ Never assert taxonomy from memory. A name recalled from training is a *lead to v
 not an answer. Every range, depth, and locality claim comes from WoRMS / FishBase /
 GBIF / OBIS / iNaturalist — or it doesn't go on the card.
 
+**And the register has a blind spot: it confirms the name is real, never that it's your
+animal.** Recall a wrong species, look it up, and the register still says "valid name."
+So a photo ID has to clear two more checks before it's called: the **discriminator** —
+the one feature that separates it from its nearest lookalike, actually visible in your
+shot — and **you**. If it hangs on a feature the photo can't settle, the skill asks you
+about your animal in plain terms (*how big? separate lobes or one flap?*) instead of
+guessing. "Not sure" is a fine answer; it ships the genus card.
+
 If it can only get to genus, it **says genus**. An honest *"Trapania sp., one of these
 three"* beats a wrong species every single time.
 
